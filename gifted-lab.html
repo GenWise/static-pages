@@ -639,6 +639,39 @@
             line-height: 1.7;
         }
 
+
+        /* Fee finder: grade + country choice, one price set shown at a time */
+        body[data-gl-band="junior"] [data-band="senior"],
+        body[data-gl-band="senior"] [data-band="junior"],
+        body[data-gl-country="IN"] [data-country="AE"], body[data-gl-country="IN"] [data-country="XX"],
+        body[data-gl-country="AE"] [data-country="IN"], body[data-gl-country="AE"] [data-country="XX"],
+        body[data-gl-country="XX"] [data-country="IN"], body[data-gl-country="XX"] [data-country="AE"] { display: none !important; }
+        .ff-toggles { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: center; margin-bottom: 1.5rem; }
+        .ff-group { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .ff-label { font-size: 0.9rem; color: #4b5563; font-weight: 500; }
+        .seg { display: inline-flex; background: #f3f4f6; border-radius: 999px; padding: 4px; gap: 2px; }
+        .seg button { border: 0; background: transparent; padding: 0.55rem 1.1rem; border-radius: 999px; font: inherit; font-size: 0.95rem; font-weight: 600; color: #374151; cursor: pointer; }
+        .seg button[aria-pressed="true"] { background: #063852; color: white; }
+        .ff-track { text-align: center; color: #374151; margin-bottom: 1.5rem; }
+        .ff-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+        .ff-card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; }
+        .ff-card-main { border: 2px solid #ff8d39; box-shadow: 0 6px 16px rgba(255,141,57,0.15); }
+        .ff-tag { align-self: flex-start; background: #fff1e6; color: #c2570c; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+        .ff-card h3 { font-size: 1.25rem; margin-bottom: 0.25rem; color: #063852; }
+        .ff-dur { color: #4b5563; font-size: 0.95rem; margin-bottom: 1rem; }
+        .ff-price { font-size: 2rem; font-weight: 700; color: #063852; line-height: 1.2; }
+        .ff-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+        .ff-rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+        .ff-rows span { color: #374151; }
+        .ff-rows strong { font-size: 1.35rem; color: #063852; white-space: nowrap; }
+        .ff-note { color: #4b5563; font-size: 0.95rem; margin-top: 0.75rem; }
+        .ff-cta { margin-top: auto; text-align: center; }
+        .ff-card-main .ff-note { margin-bottom: 1.25rem; }
+        .ff-small { text-align: center; color: #4b5563; font-size: 0.95rem; margin-top: 1.25rem; line-height: 1.6; }
+        .grade-bar { position: sticky; top: 36px; z-index: 40; background: #fff7f0; border-bottom: 1px solid #fde3cc; padding: 0.6rem 1rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .grade-bar .ff-label { color: #063852; font-weight: 600; }
+        .grade-bar .seg { background: white; }
+
         /* CTA Section */
         .cta-section {
             padding: 4rem 0;
@@ -966,7 +999,7 @@
         }
     </style>
 </head>
-<body>
+<body data-gl-band="junior" data-gl-country="IN">
     <!-- Navigation -->
     <nav class="nav">
         <div class="nav-inner">
@@ -1209,76 +1242,60 @@
     <section class="section section-white" id="fees">
         <div class="container-sm">
             <h2 class="text-center mb-4">Programme Fees</h2>
-            <p class="text-center mb-12" style="font-size: 1.25rem; color: #374151;">GenWise Gifted Lab - Full Year Online Enrichment for Gifted Students</p>
+            <p class="text-center mb-8" style="font-size: 1.1rem; color: #374151;">Every family starts with a five-week trial. Choose your child's grade and where you live.</p>
 
-            <div class="table-wrapper">
-                <table class="pricing-table">
-                    <thead>
-                        <tr>
-                            <th>Plan</th>
-                            <th>Duration</th>
-                            <th>Grades 5–6</th>
-                            <th>Grades 7–8</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Full year<br><span style="font-weight: 400; font-size: 0.9rem;">Math and Science<br>(Grades 5–6: one integrated track)</span></td>
-                            <td>42 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">6 modules<br>+ 12 problem-solving weeks</span></td>
-                            <td>₹75,000<br>AED 3,620<br>$1,000</td>
-                            <td>₹75,000<br>AED 3,620<br>$1,000</td>
-                        </tr>
-                        <tr>
-                            <td>Full year<br><span style="font-weight: 400; font-size: 0.9rem;">Math or Science</span></td>
-                            <td>42 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">6 modules<br>+ 12 problem-solving weeks</span></td>
-                            <td>—<br><span style="font-weight: 400; font-size: 0.9rem;">Grades 5–6 take the integrated track</span></td>
-                            <td>₹40,000<br>AED 1,920<br>$530</td>
-                        </tr>
-                        <tr>
-                            <td>Trial<br><span style="font-weight: 400; font-size: 0.9rem;">Math and Science</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module<br>+ 2 problem-solving weeks</span></td>
-                            <td>₹12,500<br>AED 600<br>$170</td>
-                            <td>₹12,500<br>AED 600<br>$170</td>
-                        </tr>
-                        <tr>
-                            <td>Trial<br><span style="font-weight: 400; font-size: 0.9rem;">Math or Science</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module<br>+ 2 problem-solving weeks</span></td>
-                            <td>—<br><span style="font-weight: 400; font-size: 0.9rem;">Grades 5–6 take the integrated track</span></td>
-                            <td>₹6,250<br>AED 300<br>$85</td>
-                        </tr>
-                        <tr>
-                            <td>One more module<br><span style="font-weight: 400; font-size: 0.9rem;">after the trial, Math and Science</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module</span></td>
-                            <td>₹15,000<br>AED 720<br>$200</td>
-                            <td>₹15,000<br>AED 720<br>$200</td>
-                        </tr>
-                        <tr>
-                            <td>One more module<br><span style="font-weight: 400; font-size: 0.9rem;">after the trial, Math or Science</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module</span></td>
-                            <td>—<br><span style="font-weight: 400; font-size: 0.9rem;">Grades 5–6 take the integrated track</span></td>
-                            <td>₹7,500<br>AED 360<br>$100</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="pricing-info">
-                <div class="pricing-info-item">
-                    <p><strong>Trial module:</strong> New students begin with a trial module as listed above - five weekends of classes plus two problem-solving weeks. Grades 5–6 take the integrated Math and Science track; Grades 7–8 can trial one subject or both. If you continue for the year, the trial fee is credited in full against the annual fee. The trial fee is not refundable once the trial has begun.</p>
+            <div class="fee-finder">
+                <div class="ff-toggles">
+                <div class="ff-group">
+                    <span class="ff-label">Your child is in</span>
+                    <div class="seg" role="group" aria-label="Child's grade">
+                        <button type="button" data-band-btn="junior" aria-pressed="true">Grade 5 or 6</button>
+                        <button type="button" data-band-btn="senior" aria-pressed="false">Grade 7 or 8</button>
+                    </div>
                 </div>
-                <div class="pricing-info-item">
-                    <p><strong>Payment:</strong> All major methods of online payment are accepted. The trial fee is credited in full against the annual fee. A family that wants one more module after the trial, before deciding on the year, can take it at the module fee above.</p>
+                <div class="ff-group">
+                    <span class="ff-label">You live in</span>
+                    <div class="seg" role="group" aria-label="Where you live">
+                        <button type="button" data-country-btn="IN" aria-pressed="true">India</button>
+                        <button type="button" data-country-btn="AE" aria-pressed="false">UAE</button>
+                        <button type="button" data-country-btn="XX" aria-pressed="false">Elsewhere</button>
+                    </div>
                 </div>
+                </div>
+
+                <p class="ff-track" data-band="junior">Grades 5–6 take one integrated Maths and Science track, Friday and Saturday evenings, 6:30–8 pm IST.</p>
+                <p class="ff-track" data-band="senior">Grades 7–8 take Maths (Friday), Science (Saturday) or both, 6:30–8 pm IST.</p>
+
+                <div class="ff-cards">
+                    <div class="ff-card ff-card-main">
+                        <span class="ff-tag">Start here</span>
+                        <h3>Trial module</h3>
+                        <p class="ff-dur">5 weeks of classes + 2 problem-solving weeks</p>
+                        <p class="ff-price" data-band="junior"><span data-country="IN">₹12,500</span><span data-country="AE">AED 600</span><span data-country="XX">US$170</span></p>
+                        <div class="ff-rows" data-band="senior">
+                            <div><span>Both subjects</span><strong><span data-country="IN">₹12,500</span><span data-country="AE">AED 600</span><span data-country="XX">US$170</span></strong></div>
+                            <div><span>One subject</span><strong><span data-country="IN">₹6,250</span><span data-country="AE">AED 300</span><span data-country="XX">US$85</span></strong></div>
+                        </div>
+                        <p class="ff-note">Credited in full if you continue for the year.</p>
+                        <a href="#start-trial" class="btn btn-primary ff-cta" data-start-trial>Start a trial</a>
+                    </div>
+                    <div class="ff-card">
+                        <h3>Full year</h3>
+                        <p class="ff-dur">42 weeks: 6 modules + 12 problem-solving weeks</p>
+                        <p class="ff-price" data-band="junior"><span data-country="IN">₹75,000</span><span data-country="AE">AED 3,620</span><span data-country="XX">US$1,000</span></p>
+                        <div class="ff-rows" data-band="senior">
+                            <div><span>Both subjects</span><strong><span data-country="IN">₹75,000</span><span data-country="AE">AED 3,620</span><span data-country="XX">US$1,000</span></strong></div>
+                            <div><span>One subject</span><strong><span data-country="IN">₹40,000</span><span data-country="AE">AED 1,920</span><span data-country="XX">US$530</span></strong></div>
+                        </div>
+                        <p class="ff-note">Less the trial fee you have already paid.</p>
+                    </div>
+                </div>
+
+                <p class="ff-small">Not ready to decide after the trial? Take one more module for <span data-band="junior"><span data-country="IN">₹15,000</span><span data-country="AE">AED 720</span><span data-country="XX">US$200</span></span><span data-band="senior"><span data-country="IN">₹15,000</span><span data-country="AE">AED 720</span><span data-country="XX">US$200</span> (both subjects) or <span data-country="IN">₹7,500</span><span data-country="AE">AED 360</span><span data-country="XX">US$100</span> (one subject)</span>.<br>Fees include GST. The trial fee is not refundable once the trial has begun.</p>
             </div>
 
-            <div class="scholarship-box">
-                <h3>Need-based scholarships available</h3>
-                <p>We believe all gifted students deserve proper enrichment, regardless of financial circumstances. Contact <strong>gifted-lab@genwise.in</strong> with details if you're interested.</p>
-            </div>
-
-            <p class="text-center mt-8">
-                <a href="#start-trial" class="link-arrow">→ Pay for a trial module</a><br>
-                <a href="https://genwise.in/gifted-lab-how-it-works/" class="link-arrow" target="_top">→ Full details on fees, trial, and scholarships</a>
+            <p class="text-center mt-8" style="color: #374151;">Need-based scholarships are available: write to <strong>gifted-lab@genwise.in</strong>.<br>
+                <a href="https://genwise.in/gifted-lab-how-it-works/" class="link-arrow" target="_top">→ Full details on the trial, fees and scholarships</a>
             </p>
         </div>
     </section>
@@ -1296,7 +1313,7 @@
                 <div class="form-row form-row-2">
                     <div class="form-group">
                         <label for="pay-grade">Child's grade *</label>
-                        <select id="pay-grade" name="grade" required onchange="renderTrialAmount()">
+                        <select id="pay-grade" name="grade" required onchange="glSetBand(this.value === '5' || this.value === '6' ? 'junior' : 'senior', true); renderTrialAmount()">
                             <option value="5">Grade 5</option>
                             <option value="6">Grade 6</option>
                             <option value="7">Grade 7</option>
@@ -1349,7 +1366,7 @@
                 <div class="form-row form-row-2">
                     <div class="form-group">
                         <label for="pay-country">Country you live in *</label>
-                        <select id="pay-country" name="country" required onchange="renderTrialAmount()">
+                        <select id="pay-country" name="country" required onchange="glSetCountry(this.value, true); renderTrialAmount()">
                             <option value="IN">India</option>
                             <option value="AE">United Arab Emirates</option>
                             <option value="XX">Rest of the world</option>
@@ -1638,9 +1655,10 @@
 
             paintNextEntry(trialCtx);
 
-            // Cloudflare's country guess only pre-selects the dropdown; the
-            // parent's own answer is what we price on.
-            document.getElementById('pay-country').value = trialCtx.country;
+            // Cloudflare's country guess only pre-selects the dropdown (unless
+            // the family already chose one); their own answer is what we price on.
+            if (!glGet('gl_country', '')) glSetCountry(trialCtx.country, false);
+            document.getElementById('pay-country').value = document.body.dataset.glCountry;
 
             if (trialCtx.module_start) {
                 const d = new Date(trialCtx.module_start + 'T00:00:00');
@@ -1736,6 +1754,46 @@
         }
 
         document.addEventListener('DOMContentLoaded', initTrialPanel);
+    
+        // Fee finder and grade view. The family's grade band and country are
+        // kept in localStorage so every Gifted Lab page opens on their view.
+        const GL_TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        function glGet(key, fallback) {
+            try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+        }
+        function glPut(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+        function glSetBand(band, save) {
+            if (band !== 'junior' && band !== 'senior') return;
+            document.body.dataset.glBand = band;
+            document.querySelectorAll('[data-band-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bandBtn === band));
+            if (save) glPut('gl_band', band);
+            const grade = document.getElementById('pay-grade');
+            if (grade) {
+                const junior = grade.value === '5' || grade.value === '6';
+                if (junior !== (band === 'junior')) grade.value = band === 'junior' ? '5' : '7';
+                if (typeof renderTrialAmount === 'function') renderTrialAmount();
+            }
+        }
+        function glSetCountry(country, save) {
+            if (!['IN', 'AE', 'XX'].includes(country)) return;
+            document.body.dataset.glCountry = country;
+            document.querySelectorAll('[data-country-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.countryBtn === country));
+            if (save) glPut('gl_country', country);
+            const pay = document.getElementById('pay-country');
+            if (pay && pay.value !== country) {
+                pay.value = country;
+                if (typeof renderTrialAmount === 'function') renderTrialAmount();
+            }
+        }
+        (function initGlView() {
+            const q = new URLSearchParams(location.search).get('grade');
+            const fromQuery = q === '5' || q === '6' ? 'junior' : q === '7' || q === '8' ? 'senior' : q;
+            glSetBand(['junior', 'senior'].includes(fromQuery) ? fromQuery : glGet('gl_band', 'junior'), !!fromQuery);
+            const guess = GL_TZ === 'Asia/Kolkata' || GL_TZ === 'Asia/Calcutta' ? 'IN' : GL_TZ === 'Asia/Dubai' ? 'AE' : 'XX';
+            glSetCountry(glGet('gl_country', guess), false);
+            document.querySelectorAll('[data-band-btn]').forEach(b => b.addEventListener('click', () => glSetBand(b.dataset.bandBtn, true)));
+            document.querySelectorAll('[data-country-btn]').forEach(b => b.addEventListener('click', () => glSetCountry(b.dataset.countryBtn, true)));
+        })();
     </script>
 </body>
 </html>
