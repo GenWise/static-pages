@@ -1059,5 +1059,49 @@
 })();
 </script>
 
+
+<!-- GSP'27 parent hours, 18 and 20 Dec 2026. Hides itself when the Sunday hour ends (20 Dec, 12:30 pm IST). Safe to delete after that. -->
+<style>
+  .ph-strip{position:fixed;left:0;right:0;bottom:0;z-index:75;background:#04202f;color:#fff;display:flex;gap:.5rem 1.8rem;
+    align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 3.2rem calc(.6rem + env(safe-area-inset-bottom)) 1rem;font-size:1rem;line-height:1.3}
+  .ph-strip[hidden]{display:none}
+  .ph-strip p{margin:0}
+  .ph-row{display:flex;align-items:center;gap:.8rem}
+  .ph-strip a{background:#ff8d39;color:#04202f;font-weight:700;text-decoration:none;padding:.5rem 1rem;border-radius:999px;white-space:nowrap;border:2px solid #ff8d39}
+  .ph-strip a.ph-2{background:none;color:#fff;border-color:#fff}
+  @media (max-width:760px){
+    .ph-strip{flex-direction:column;align-items:stretch;padding-right:1rem}
+    .ph-hi{padding-right:2.6rem}
+    .ph-row{justify-content:space-between}
+    .ph-strip a{min-width:6.4rem;text-align:center}
+  }
+  .ph-strip button{position:absolute;right:.3rem;top:.3rem;width:44px;height:44px;background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+</style>
+<aside class="ph-strip" id="ph-strip" aria-label="For ATS parents" hidden>
+  <p class="ph-hi"><b>Welcome, ATS parents</b></p>
+  <div class="ph-row">
+    <span><b>Summer Program:</b> meet us on Zoom, <span id="ph-when">Fri 18 Dec, 6 pm, or Sun 20 Dec, 11 am IST</span></span>
+    <a href="https://summer.genwise.in/go/genwisein-strip~home/hours" rel="nofollow">Register</a>
+  </div>
+  <div class="ph-row">
+    <span><b>Gifted Lab:</b> year-round Science and Maths, online</span>
+    <a class="ph-2" href="https://summer.genwise.in/go/genwisein-strip~home/giftedlab" rel="nofollow">Explore</a>
+  </div>
+  <button type="button" id="ph-x" aria-label="Close">&times;</button>
+</aside>
+<script>
+(function () {
+  var now = Date.now(), bar = document.getElementById('ph-strip'), closed = false;
+  if (now >= Date.parse('2026-12-20T12:30:00+05:30')) return;
+  if (now >= Date.parse('2026-12-18T19:30:00+05:30')) document.getElementById('ph-when').textContent = 'Sun 20 Dec, 11 am IST';
+  try { closed = sessionStorage.getItem('ph-strip') === 'x'; } catch (e) {}
+  if (closed) return;
+  bar.hidden = false;
+  document.getElementById('ph-x').addEventListener('click', function () {
+    bar.hidden = true;
+    try { sessionStorage.setItem('ph-strip', 'x'); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
