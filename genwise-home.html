@@ -1119,10 +1119,11 @@
     if (now >= Date.parse(li.getAttribute('data-ends'))) li.hidden = true; else left++;
   });
   if (!left) return;
-  function save(v) { try { localStorage.setItem(key, v); } catch (e) {} }
+  // also in a cookie shared with summer.genwise.in, whose pop-up reads it: nobody is asked twice across the two sites
+  function save(v) { document.cookie = key + '=' + v + '; domain=genwise.in; path=/; max-age=604800; SameSite=Lax; Secure'; try { localStorage.setItem(key, v); } catch (e) {} }
   try {
-    var seen = localStorage.getItem(key);
-    if (seen === 'registered' || (seen && now - Number(seen) < 864e5)) return;
+    var c = document.cookie.match(/(?:^|; )gw_ph_pop=([^;]+)/);
+    if ([c && c[1], localStorage.getItem(key)].some(function (v) { return v === 'registered' || (v && now - Number(v) < 864e5); })) return;
   } catch (e) {}
   function show() { if (opened) return; opened = true; pop.showModal(); save(String(Date.now())); }
   pop.addEventListener('click', function (e) {
