@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gifted Lab for ASSET Talent Search students | GenWise</title>
+    <title>Gifted Lab All India for ASSET Talent Search families | GenWise</title>
     <meta name="robots" content="noindex">
-    <meta name="description" content="Students registered for the Ei ASSET Talent Search are eligible for GenWise Gifted Lab, with a discount on the trial and the full year.">
+    <meta name="description" content="A rigorous online Science and Mathematics programme for curious students in Grades 5-8. Expert mentors. Deep understanding. The challenge bright minds deserve.">
     <style>
         /* Reset & Base */
         *, *::before, *::after {
@@ -640,6 +640,39 @@
             line-height: 1.7;
         }
 
+
+        /* Fee finder: grade + country choice, one price set shown at a time */
+        body[data-gl-band="junior"] [data-band="senior"],
+        body[data-gl-band="senior"] [data-band="junior"],
+        body[data-gl-country="IN"] [data-country="AE"], body[data-gl-country="IN"] [data-country="XX"],
+        body[data-gl-country="AE"] [data-country="IN"], body[data-gl-country="AE"] [data-country="XX"],
+        body[data-gl-country="XX"] [data-country="IN"], body[data-gl-country="XX"] [data-country="AE"] { display: none !important; }
+        .ff-toggles { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: center; margin-bottom: 1.5rem; }
+        .ff-group { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .ff-label { font-size: 0.9rem; color: #4b5563; font-weight: 500; }
+        .seg { display: inline-flex; background: #f3f4f6; border-radius: 999px; padding: 4px; gap: 2px; }
+        .seg button { border: 0; background: transparent; padding: 0.55rem 1.1rem; border-radius: 999px; font: inherit; font-size: 0.95rem; font-weight: 600; color: #374151; cursor: pointer; }
+        .seg button[aria-pressed="true"] { background: #063852; color: white; }
+        .ff-track { text-align: center; color: #374151; margin-bottom: 1.5rem; }
+        .ff-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+        .ff-card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; }
+        .ff-card-main { border: 2px solid #ff8d39; box-shadow: 0 6px 16px rgba(255,141,57,0.15); }
+        .ff-tag { align-self: flex-start; background: #fff1e6; color: #c2570c; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.6rem; }
+        .ff-card h3 { font-size: 1.25rem; margin-bottom: 0.25rem; color: #063852; }
+        .ff-dur { color: #4b5563; font-size: 0.95rem; margin-bottom: 1rem; }
+        .ff-price { font-size: 2rem; font-weight: 700; color: #063852; line-height: 1.2; }
+        .ff-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+        .ff-rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+        .ff-rows span { color: #374151; }
+        .ff-rows strong { font-size: 1.35rem; color: #063852; white-space: nowrap; }
+        .ff-note { color: #4b5563; font-size: 0.95rem; margin-top: 0.75rem; }
+        .ff-cta { margin-top: auto; text-align: center; }
+        .ff-card-main .ff-note { margin-bottom: 1.25rem; }
+        .ff-small { text-align: center; color: #4b5563; font-size: 0.95rem; margin-top: 1.25rem; line-height: 1.6; }
+        .grade-bar { position: sticky; top: 36px; z-index: 40; background: #fff7f0; border-bottom: 1px solid #fde3cc; padding: 0.6rem 1rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .grade-bar .ff-label { color: #063852; font-weight: 600; }
+        .grade-bar .seg { background: white; }
+
         /* CTA Section */
         .cta-section {
             padding: 4rem 0;
@@ -952,7 +985,6 @@
             text-align: center;
         }
         .ats-banner strong { color: #c2410c; }
-        .ats-col { background: #fff7ed; font-weight: 600; color: #c2410c; }
 
         .path-divider {
             max-width: 900px;
@@ -981,7 +1013,7 @@
         }
     </style>
 </head>
-<body>
+<body data-gl-band="junior" data-gl-country="IN">
     <!-- Navigation -->
     <nav class="nav">
         <div class="nav-inner">
@@ -996,7 +1028,7 @@
                 <a href="https://genwise.in/gifted-lab-what-students-learn/" class="nav-link" target="_top">What Students Learn</a>
                 <a href="https://genwise.in/gifted-lab-how-it-works/" class="nav-link" target="_top">How It Works</a>
                 <a href="https://genwise.in/gifted-lab-mentors/" class="nav-link" target="_top">Our Mentors</a>
-                <a href="#ats-form" class="nav-cta">Claim ATS discount</a>
+                <a href="#start-trial" class="nav-cta">Book a Trial</a>
             </div>
 
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
@@ -1016,7 +1048,7 @@
                 <a href="https://genwise.in/gifted-lab-what-students-learn/" class="mobile-link" target="_top">What Students Learn</a>
                 <a href="https://genwise.in/gifted-lab-how-it-works/" class="mobile-link" target="_top">How It Works</a>
                 <a href="https://genwise.in/gifted-lab-mentors/" class="mobile-link" target="_top">Our Mentors</a>
-                <a href="#ats-form" class="mobile-cta">Claim ATS discount</a>
+                <a href="#start-trial" class="mobile-cta">Book a Trial</a>
             </div>
         </div>
     </nav>
@@ -1024,7 +1056,7 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container text-center">
-            <div class="ats-banner">Registered for the <strong>Ei ASSET Talent Search</strong>? Your child is eligible for Gifted Lab, with <strong>up to &#8377;5,000 off the year</strong>. Claim it by <strong>15 November 2026</strong>.</div>
+            <div class="ats-banner">Registered for the <strong>Ei ASSET Talent Search</strong>? Here is how Gifted Lab All India works, what it costs, and how to start with a trial module.</div>
 
             <h1>Year-round advanced learning for bright students who are ready for more.</h1>
 
@@ -1039,10 +1071,10 @@
                 <cite>&ndash; Grade 8 student, Vasudev C Wadhwa Arya Vidya Mandir, Mumbai</cite>
             </div>
 
-            <a href="#ats-form" class="btn btn-primary">Claim the ATS discount</a>
+            <a href="#start-trial" class="btn btn-primary">Book a Trial</a>
 
             <p class="hero-note">
-                Registering for ATS is enough - no score or result is needed to join. Next entry: <strong class="next-entry">11 December 2026</strong>
+                For students in roughly the top 10% of their class, or the top 10% on the Ei-ASSET. No test score required. Next entry: <strong class="next-entry">8 January 2027</strong>
             </p>
         </div>
     </section>
@@ -1128,7 +1160,7 @@
 
             <div class="content-prose">
                 <p>
-                    Gifted Lab is GenWise's year-round programme for advanced learners. Most smart students want to go faster. Gifted Lab goes deeper. We start with simple foundations, then extend concepts to advanced cases - so students don't just know, they can explain and apply.
+                    Gifted Lab All India is GenWise's year-round online programme for advanced learners, open to students from any school. Most smart students want to go faster. Gifted Lab goes deeper. We start with simple foundations, then extend concepts to advanced cases - so students don't just know, they can explain and apply.
                 </p>
 
                 <h3 class="mb-4">The programme in a nutshell:</h3>
@@ -1137,13 +1169,13 @@
                     <li><strong>Integrated Science</strong> (Physics, Chemistry, Biology) and <strong>Mathematics</strong> beyond the school syllabus - starting from fundamentals and extending to advanced applications and reasoning.</li>
                     <li><strong>42 weeks</strong> across the academic year: <strong>6 modules + 12 problem-solving weeks</strong>. Each module is five weeks of classes; the problem-solving weeks fall between modules - one-hour sessions working together on hard, enjoyable problems, easy to start, no ceiling, many ways in</li>
                     <li><strong>Small cohorts</strong> of 10–20 students, meeting week after week with the same mentor and the same peers</li>
-                    <li><strong>Open to every ATS student:</strong> a child registered for the Ei ASSET Talent Search is eligible for Gifted Lab. No score is needed, and the five-week trial helps everyone judge fit.</li>
+                    <li><strong>Open to the top 10%:</strong> students working at roughly the top 10% of their class, or scoring in the top 10% on the Ei-ASSET from Educational Initiatives. A test score is not required - sustained school performance is enough, and the five-week trial helps everyone judge fit.</li>
                     <li><strong>Discussion-based classes:</strong> Students think, argue, explain - they aren't passive listeners</li>
                     <li><strong>Expert mentors:</strong> PhDs and experienced educators who teach for understanding, not exam prep</li>
                     <li><strong>Depth-first progression:</strong> We begin with core ideas, then extend to harder cases and unfamiliar contexts (that's where the 'advanced' comes from).</li>
                 </ul>
 
-                <p>Students can take Science only, Mathematics only, or both.</p>
+                <p>Grades 5–6 take one integrated Mathematics and Science track, on Friday and Saturday evenings. Grades 7–8 can take Mathematics, Science, or both.</p>
 
                 <div class="pull-quote">
                     <blockquote>"Sukanya ma'am is different from all the other teachers I've had. I've understood concepts I haven't been able to in the past because of her teaching style."</blockquote>
@@ -1175,12 +1207,12 @@
                         <p>A free online session, every second week, where we explain how Gifted Lab works and answer your questions directly. It is the best way to judge fit before you spend anything. Prefer to write to us instead? <a href="#express-interest" style="color: #ff8d39;">Leave your details</a>.</p>
                     </div>
                     <div class="info-box-step">
-                        <h4>2. Send us your child's ASSET PAN</h4>
-                        <p><a href="#ats-form" style="color: #ff8d39;">Fill in the form</a> with the PAN from your child's ATS registration. We check it and, within 24 hours, send you a payment link for the trial module with the ATS discount. Your child then attends 5 weekends of classes. <a href="#fees" style="color: #ff8d39;">See fees</a></p>
+                        <h4>2. Trial one module</h4>
+                        <p>Attend 5 weekends of classes. <a href="#start-trial" style="color: #ff8d39;">Pay for a trial</a> &middot; <a href="#fees" style="color: #ff8d39;">See details</a></p>
                     </div>
                     <div class="info-box-step">
                         <h4>3. Join the programme</h4>
-                        <p>If the trial worked, continue for the year and the trial fee comes off the annual fee in full. The year includes problem-solving weeks between modules. Next module starts: <strong class="next-entry">11 December 2026</strong></p>
+                        <p>If the trial worked, continue for the year and the trial fee comes off the annual fee in full. The year includes problem-solving weeks between modules. Next module starts: <strong class="next-entry">8 January 2027</strong></p>
                     </div>
                 </div>
             </div>
@@ -1226,82 +1258,169 @@
     <section class="section section-white" id="fees">
         <div class="container-sm">
             <h2 class="text-center mb-4">Programme Fees</h2>
-            <p class="text-center mb-12" style="font-size: 1.25rem; color: #374151;">GenWise Gifted Lab - Full Year Online Enrichment for Gifted Students</p>
+            <p class="text-center mb-8" style="font-size: 1.1rem; color: #374151;">Every family starts with a five-week trial. Choose your child's grade and where you live.</p>
 
-            <div class="table-wrapper">
-                <table class="pricing-table">
-                    <thead>
-                        <tr>
-                            <th>Subjects</th>
-                            <th>Duration</th>
-                            <th>Grades 5–6</th>
-                            <th>Grades 7–8</th>
-                            <th>ATS discount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Math or Science</td>
-                            <td>42 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">6 modules<br>+ 12 problem-solving weeks</span></td>
-                            <td>₹40,000</td>
-                            <td>₹50,000</td>
-                            <td class="ats-col">&#8377;2,500</td>
-                        </tr>
-                        <tr>
-                            <td>Both</td>
-                            <td>42 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">6 modules<br>+ 12 problem-solving weeks</span></td>
-                            <td>₹75,000</td>
-                            <td>₹90,000</td>
-                            <td class="ats-col">&#8377;5,000</td>
-                        </tr>
-                        <tr>
-                            <td>Trial<br><span style="font-weight: 400; font-size: 0.9rem;">Both subjects</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module<br>+ 2 problem-solving weeks</span></td>
-                            <td>₹12,500</td>
-                            <td>₹15,000</td>
-                            <td class="ats-col">&#8377;2,500</td>
-                        </tr>
-                        <tr>
-                            <td>Trial<br><span style="font-weight: 400; font-size: 0.9rem;">Math or Science</span></td>
-                            <td>5 weeks<br><span style="font-weight: 400; font-size: 0.9rem;">1 module<br>+ 2 problem-solving weeks</span></td>
-                            <td>₹6,250</td>
-                            <td>₹7,500</td>
-                            <td class="ats-col">&#8377;1,250</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="fee-finder">
+                <div class="ff-toggles">
+                <div class="ff-group">
+                    <span class="ff-label">Your child is in</span>
+                    <div class="seg" role="group" aria-label="Child's grade">
+                        <button type="button" data-band-btn="junior" aria-pressed="true">Grade 5 or 6</button>
+                        <button type="button" data-band-btn="senior" aria-pressed="false">Grade 7 or 8</button>
+                    </div>
+                </div>
+                <div class="ff-group">
+                    <span class="ff-label">You live in</span>
+                    <div class="seg" role="group" aria-label="Where you live">
+                        <button type="button" data-country-btn="IN" aria-pressed="true">India</button>
+                        <button type="button" data-country-btn="AE" aria-pressed="false">UAE</button>
+                        <button type="button" data-country-btn="XX" aria-pressed="false">Elsewhere</button>
+                    </div>
+                </div>
+                </div>
+
+                <p class="ff-track" data-band="junior">Grades 5–6 take one integrated Maths and Science track, Friday and Saturday evenings, 6:30–8 pm IST.</p>
+                <p class="ff-track" data-band="senior">Grades 7–8 take Maths (Friday), Science (Saturday) or both, 6:30–8 pm IST.</p>
+
+                <div class="ff-cards">
+                    <div class="ff-card ff-card-main">
+                        <span class="ff-tag">Start here</span>
+                        <h3>Trial module</h3>
+                        <p class="ff-dur">5 weeks of classes + 2 problem-solving weeks</p>
+                        <p class="ff-price" data-band="junior"><span data-country="IN">₹12,500</span><span data-country="AE">AED 600</span><span data-country="XX">US$170</span></p>
+                        <div class="ff-rows" data-band="senior">
+                            <div><span>Both subjects</span><strong><span data-country="IN">₹12,500</span><span data-country="AE">AED 600</span><span data-country="XX">US$170</span></strong></div>
+                            <div><span>One subject</span><strong><span data-country="IN">₹6,250</span><span data-country="AE">AED 300</span><span data-country="XX">US$85</span></strong></div>
+                        </div>
+                        <p class="ff-note">Credited in full if you continue for the year.</p>
+                        <a href="#start-trial" class="btn btn-primary ff-cta" data-start-trial>Start a trial</a>
+                    </div>
+                    <div class="ff-card">
+                        <h3>Full year</h3>
+                        <p class="ff-dur">42 weeks: 6 modules + 12 problem-solving weeks</p>
+                        <p class="ff-price" data-band="junior"><span data-country="IN">₹75,000</span><span data-country="AE">AED 3,620</span><span data-country="XX">US$1,000</span></p>
+                        <div class="ff-rows" data-band="senior">
+                            <div><span>Both subjects</span><strong><span data-country="IN">₹75,000</span><span data-country="AE">AED 3,620</span><span data-country="XX">US$1,000</span></strong></div>
+                            <div><span>One subject</span><strong><span data-country="IN">₹40,000</span><span data-country="AE">AED 1,920</span><span data-country="XX">US$530</span></strong></div>
+                        </div>
+                        <p class="ff-note">Less the trial fee you have already paid.</p>
+                    </div>
+                </div>
+
+                <p class="ff-small">Not ready to decide after the trial? Take one more module for <span data-band="junior"><span data-country="IN">₹15,000</span><span data-country="AE">AED 720</span><span data-country="XX">US$200</span></span><span data-band="senior"><span data-country="IN">₹15,000</span><span data-country="AE">AED 720</span><span data-country="XX">US$200</span> (both subjects) or <span data-country="IN">₹7,500</span><span data-country="AE">AED 360</span><span data-country="XX">US$100</span> (one subject)</span>.<br>Fees include GST. The trial fee is not refundable once the trial has begun.</p>
             </div>
 
-            <div class="pricing-info">
-                <div class="pricing-info-item">
-                    <p><strong>The ATS discount:</strong> &#8377;2,500 off a both-subjects trial, or &#8377;1,250 off a one-subject trial. If you continue, the year costs &#8377;5,000 less for both subjects, or &#8377;2,500 less for one, than the listed fee. The trial fee you paid is credited in full, so the discount on the year includes what you saved on the trial. The discount is for students registered for the ASSET Talent Search: fill in the form by <strong>15 November 2026</strong>, and we confirm the registration before sending the payment link.</p>
-                </div>
-                <div class="pricing-info-item">
-                    <p><strong>Trial module:</strong> New students begin with a trial module as listed above - five weekends of classes plus two problem-solving weeks, in one subject or both. If you continue for the year, the trial fee is credited in full against the annual fee. The trial fee is not refundable once the trial has begun.</p>
-                </div>
-                <div class="pricing-info-item">
-                    <p><strong>Payment:</strong> All major methods of online payment are accepted. The annual fee can be paid in two equal instalments, for one subject or both. The trial fee comes off the first instalment.</p>
-                </div>
-            </div>
-
-            <div class="scholarship-box">
-                <h3>Need-based scholarships available</h3>
-                <p>We believe all gifted students deserve proper enrichment, regardless of financial circumstances. Contact <strong>gifted-lab@genwise.in</strong> with details if you're interested.</p>
-            </div>
-
-            <p class="text-center mt-8">
-                <a href="#ats-form" class="link-arrow">→ Claim the ATS discount</a><br>
-                <a href="https://genwise.in/gifted-lab-how-it-works/" class="link-arrow" target="_top">→ Full details on fees, trial, and scholarships</a>
+            <p class="text-center mt-8" style="color: #374151;">Need-based scholarships are available: write to <strong>gifted-lab@genwise.in</strong>.<br>
+                <a href="https://genwise.in/gifted-lab-how-it-works/" class="link-arrow" target="_top">→ Full details on the trial, fees and scholarships</a>
             </p>
         </div>
     </section>
 
 
+    <!-- Pay for a trial -->
+    <section class="section section-gray" id="start-trial">
+        <div class="container-sm">
+            <h2 class="text-center mb-4">Start a trial</h2>
+            <p class="text-center mb-12" style="font-size: 1.25rem; color: #374151;">Pay for one 5-week trial module and join at the next entry point. If you continue, the trial fee comes off the annual fee in full.</p>
+
+            <form class="pay-panel" id="pay-form" onsubmit="startTrialPayment(event)">
+                <p class="pay-entry" id="pay-entry">Loading the next entry point&hellip;</p>
+
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label for="pay-grade">Child's grade *</label>
+                        <select id="pay-grade" name="grade" required onchange="glSetBand(this.value === '5' || this.value === '6' ? 'junior' : 'senior', true); renderTrialAmount()">
+                            <option value="5">Grade 5</option>
+                            <option value="6">Grade 6</option>
+                            <option value="7">Grade 7</option>
+                            <option value="8">Grade 8</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="pay-subjects-group">
+                        <label for="pay-subjects">Trial module *</label>
+                        <select id="pay-subjects" name="subjects" required onchange="renderTrialAmount()">
+                            <option value="both">Math and Science</option>
+                            <option value="math">Math only</option>
+                            <option value="science">Science only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label for="pay-student">Student's name *</label>
+                        <input type="text" id="pay-student" name="student_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pay-parent">Parent's name *</label>
+                        <input type="text" id="pay-parent" name="parent_name" required>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label for="pay-email">Email *</label>
+                        <input type="email" id="pay-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pay-whatsapp">WhatsApp number *</label>
+                        <input type="tel" id="pay-whatsapp" name="whatsapp" required>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label for="pay-school">School *</label>
+                        <input type="text" id="pay-school" name="school" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pay-city">City *</label>
+                        <input type="text" id="pay-city" name="city" required>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label for="pay-country">Country you live in *</label>
+                        <select id="pay-country" name="country" required onchange="glSetCountry(this.value, true); renderTrialAmount()">
+                            <option value="IN">India</option>
+                            <option value="AE">United Arab Emirates</option>
+                            <option value="XX">Rest of the world</option>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <label class="pay-check">
+                    <input type="checkbox" id="pay-ack" name="credit_ack" required>
+                    <span>I understand that the trial fee is credited in full against the annual fee if we continue, and that it is not refundable once the trial has begun.</span>
+                </label>
+
+                <div class="pay-amount">
+                    <span>5-week trial module</span>
+                    <span class="amt" id="pay-amount">&mdash;</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit" id="pay-btn" disabled>Pay now</button>
+                <p class="pay-note">Fees are inclusive of GST. Payment opens in a secure Razorpay window over this page - you stay here.</p>
+                <div class="form-message" id="pay-message"></div>
+            </form>
+
+            <p class="text-center mt-8" style="color: #374151;">Grades 5&ndash;8 only. Not ready to pay yet? Come to a <a href="https://giftedworld.org/parent-hours/" style="color: #ff8d39;" target="_blank" rel="noopener">Parent Hour</a> first - it is free.</p>
+        </div>
+
+        <div class="path-divider mt-8">
+            <hr>
+            <p><span>Or</span></p>
+        </div>
+    </section>
+
     <!-- CTA Block -->
-    <section class="cta-section" id="ats-form">
+    <section class="cta-section" id="express-interest">
         <div class="cta-content container">
-            <h2>Claim the ATS discount</h2>
-            <p>Fill this in by <strong>15 November 2026</strong> with your child's ASSET PAN. We'll confirm the ATS registration and send you a payment link for the trial module, with the discount, within 24 hours. Want to ask us something first? Come to a <a href="https://giftedworld.org/parent-hours/" style="color: #ff8d39;" target="_blank" rel="noopener">Parent Hour</a> - it is free.</p>
+            <h2>Not ready to decide?</h2>
+            <p>Leave your details. We'll send you the programme details and an invitation to the next Parent Hour, where you can ask us anything before you commit.</p>
 
             <form class="interest-form" id="interest-form" onsubmit="submitInterestForm(event)">
                 <div class="form-row form-row-2">
@@ -1326,30 +1445,16 @@
                 </div>
                 <div class="form-row form-row-2">
                     <div class="form-group">
-                        <label for="asset-pan">Child's ASSET PAN (the one used to register for ATS) *</label>
-                        <input type="text" id="asset-pan" name="asset_pan" required autocomplete="off" spellcheck="false" style="text-transform: uppercase;">
-                    </div>
-                    <div class="form-group">
-                        <label for="trial-choice">Trial module *</label>
-                        <select id="trial-choice" name="trial_choice" required>
-                            <option value="">Select</option>
-                            <option value="both">Math and Science</option>
-                            <option value="math">Math only</option>
-                            <option value="science">Science only</option>
-                            <option value="unsure">Not sure yet</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-row form-row-2">
-                    <div class="form-group">
                         <label for="grade">Child's Current Grade *</label>
                         <select id="grade" name="grade" required>
                             <option value="">Select grade</option>
-                                                        <option value="5">Grade 5</option>
+                            <option value="4">Grade 4 (join us next year)</option>
+                            <option value="5">Grade 5</option>
                             <option value="6">Grade 6</option>
                             <option value="7">Grade 7</option>
                             <option value="8">Grade 8</option>
-                                                    </select>
+                            <option value="other">Other</option>
+                        </select>
                     </div>
                 </div>
                 <div class="form-group">
@@ -1360,12 +1465,12 @@
                     <label for="why-gifted-lab">What makes you think Gifted Lab might suit your child?</label>
                     <input type="text" id="why-gifted-lab" name="why_gifted_lab">
                 </div>
-                <p style="text-align: center; font-size: 0.9rem; color: #6b7280; margin-top: 1rem;">We'll send the payment link by email and WhatsApp within 24 hours. Nothing is charged until you pay that link.</p>
-                <button type="submit" class="btn btn-primary form-submit" id="submit-btn">Send my details</button>
+                <p style="text-align: center; font-size: 0.9rem; color: #6b7280; margin-top: 1rem;">We'll be in touch by email and WhatsApp within one working day.</p>
+                <button type="submit" class="btn btn-primary form-submit" id="submit-btn">Express Interest</button>
                 <div class="form-message" id="form-message"></div>
             </form>
 
-            <p class="cta-dates"><strong>Next entry:</strong> <span class="next-entry">11 December 2026</span></p>
+            <p class="cta-dates"><strong>Next entry:</strong> <span class="next-entry">8 January 2027</span></p>
             <p class="cta-contact">Questions? Email <a href="mailto:gifted-lab@genwise.in">gifted-lab@genwise.in</a></p>
         </div>
     </section>
@@ -1376,26 +1481,6 @@
             <h2 class="text-center mb-12">Quick FAQ</h2>
 
             <div class="accordion">
-                <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
-                        <span>What is the ASSET PAN, and where do I find it?</span>
-                        <span class="accordion-icon">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>The PAN is your child's ASSET registration number. It is the PAN you used to register your child for the ASSET Talent Search. It is not an income-tax PAN. If you cannot find it, write to <strong>gifted-lab@genwise.in</strong> with your child's name and school and we will help.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
-                        <span>Does my child need a particular ATS score?</span>
-                        <span class="accordion-icon">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>No. Registering for the ASSET Talent Search is enough to join Gifted Lab and to get the discount. The five-week trial module is how you and we judge whether the programme suits your child.</p>
-                    </div>
-                </div>
-
                 <div class="accordion-item">
                     <button class="accordion-trigger" onclick="toggleAccordion(this)">
                         <span>How is this different from coaching?</span>
@@ -1413,8 +1498,8 @@
                         <span class="accordion-icon">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p>We deliberately calibrate workload. Mathematics is 1.5 hours live per week. Science is 1.5 hours for Grades 5–6 and 2 hours for Grades 7–8. Add 2–3 hours of independent work. Less time than most sports or music commitments. Enough to stretch the mind, never to burn it out.</p>
-                        <p>Every session falls on a Friday evening or a weekend, so no school day is affected. Grades 5–6 have Science on Friday evening and Mathematics on Saturday morning; Grades 7–8 have Mathematics on Friday evening and Science on Saturday afternoon. Recordings are available for a week if your child must miss a session.</p>
+                        <p>We deliberately calibrate workload. Module classes are 1.5 hours live, from 6:30 to 8 pm IST. Grades 5–6 have two classes a week; Grades 7–8 have one class a week per subject. Add 2–3 hours of independent work. Less time than most sports or music commitments. Enough to stretch the mind, never to burn it out.</p>
+                        <p>Every session falls on a Friday evening or a weekend, so no school day is affected. Grades 5–6 meet on Friday and Saturday evenings for their integrated Math and Science track; Grades 7–8 have Mathematics on Friday evening and Science on Saturday evening. Recordings are available for a week if your child must miss a session.</p>
                     </div>
                 </div>
 
@@ -1446,6 +1531,7 @@
         </div>
     </section>
 
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -1492,13 +1578,8 @@
                 email: form.email.value,
                 phone: form.phone.value,
                 grade: form.grade.value,
-                hear_about: 'ATS discount | PAN: ' + form.asset_pan.value.trim().toUpperCase() +
-                    ' | Trial: ' + form.trial_choice.value +
-                    (form.hear_about.value ? ' | ' + form.hear_about.value : ''),
-                why_gifted_lab: form.why_gifted_lab.value,
-                asset_pan: form.asset_pan.value.trim().toUpperCase(),
-                trial_choice: form.trial_choice.value,
-                source: 'gifted-lab-ats'
+                hear_about: 'ATS page' + (form.hear_about.value ? ' | ' + form.hear_about.value : ''),
+                why_gifted_lab: form.why_gifted_lab.value
             };
 
             // Disable button and show loading
@@ -1517,7 +1598,7 @@
                 });
 
                 if (response.ok) {
-                    messageDiv.textContent = 'Thank you. We will check the ASSET PAN and send your payment link with the ATS discount within 24 hours.';
+                    messageDiv.textContent = 'Thank you! We have received your interest and will contact you soon.';
                     messageDiv.className = 'form-message success';
                     form.reset();
                 } else {
@@ -1528,25 +1609,285 @@
                 messageDiv.className = 'form-message error';
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Send my details';
+                submitBtn.textContent = 'Express Interest';
             }
         }
 
-        // Next entry date from the Worker, so every <span class="next-entry">
-        // follows module_start. This page takes no payment: the ATS discount
-        // is applied by a payment link sent after the PAN is checked.
-        async function paintNextEntry() {
-            try {
-                const resp = await fetch('https://genwise.in/api/gifted-lab/context');
-                const ctx = await resp.json();
-                if (!ctx || !ctx.module_start) return;
-                const d = new Date(ctx.module_start + 'T00:00:00');
-                const text = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-                document.querySelectorAll('.next-entry').forEach(el => { el.textContent = text; });
-            } catch (e) { /* keep the date written in the HTML */ }
+        // ---- Gifted Lab trial payment ------------------------------------
+        // The panel never decides what a trial costs: it quotes the Worker's
+        // price list, and the Worker prices the order again before Razorpay
+        // sees it. See genwise-worker/worker.js, "Gifted Lab trial payments".
+
+        let trialCtx = null;
+
+        // One source for the next entry date. Every <span class="next-entry">
+        // on the page follows the Worker's module_start, so the date is
+        // changed in one place and not in four bits of hand-edited HTML. The
+        // date written into the HTML is the fallback if the fetch fails.
+        function paintNextEntry(ctx) {
+            if (!ctx || !ctx.module_start) return;
+            const d = new Date(ctx.module_start + 'T00:00:00');
+            const text = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.querySelectorAll('.next-entry').forEach(el => { el.textContent = text; });
         }
 
-        document.addEventListener('DOMContentLoaded', paintNextEntry);
+        function trialMoney(currency, amount) {
+            return new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US', {
+                style: 'currency', currency: currency, maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function trialCurrency() {
+            const c = document.getElementById('pay-country').value;
+            return c === 'IN' ? 'INR' : c === 'AE' ? 'AED' : 'USD';
+        }
+
+        function renderTrialAmount() {
+            const grade = document.getElementById('pay-grade').value;
+            const subjectsEl = document.getElementById('pay-subjects');
+            const band = (grade === '5' || grade === '6') ? '5-6' : '7-8';
+            // Grades 5-6 take one integrated Math and Science track, so
+            // there is no subject choice for them: hide it and price "both".
+            const junior = band === '5-6';
+            document.getElementById('pay-subjects-group').style.display = junior ? 'none' : '';
+            if (junior) subjectsEl.value = 'both';
+            if (!trialCtx) return;
+            const plan = subjectsEl.value === 'both' ? 'both' : 'single';
+            const amount = trialCtx.prices[band][plan][trialCurrency()];
+            document.getElementById('pay-amount').textContent = trialMoney(trialCurrency(), amount);
+        }
+
+        async function initTrialPanel() {
+            const entry = document.getElementById('pay-entry');
+            renderTrialAmount();  // hides the subject choice for Grades 5-6 before prices load
+            try {
+                const resp = await fetch('https://genwise.in/api/gifted-lab/context');
+                trialCtx = await resp.json();
+                if (!trialCtx.ok) throw new Error('context unavailable');
+            } catch (e) {
+                entry.textContent = 'Online payment is unavailable just now - please email gifted-lab@genwise.in.';
+                return;
+            }
+
+            paintNextEntry(trialCtx);
+
+            // Cloudflare's country guess only pre-selects the dropdown (unless
+            // the family already chose one); their own answer is what we price on.
+            if (!glGet('gl_country', '')) glSetCountry(trialCtx.country, false);
+            document.getElementById('pay-country').value = document.body.dataset.glCountry;
+
+            if (trialCtx.module_start) {
+                const d = new Date(trialCtx.module_start + 'T00:00:00');
+                entry.innerHTML = '<strong>Next module starts ' +
+                    d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
+                    '.</strong> Five weekends of classes.';
+                document.getElementById('pay-btn').disabled = false;
+            } else {
+                entry.textContent = 'No entry point is open at the moment - please email gifted-lab@genwise.in.';
+            }
+            renderTrialAmount();
+        }
+
+        async function startTrialPayment(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('pay-form');
+            const btn = document.getElementById('pay-btn');
+            const messageDiv = document.getElementById('pay-message');
+
+            messageDiv.className = 'form-message';
+            btn.disabled = true;
+            btn.textContent = 'Opening payment…';
+
+            const fail = (msg) => {
+                messageDiv.textContent = msg;
+                messageDiv.className = 'form-message error';
+                btn.disabled = false;
+                btn.textContent = 'Pay now';
+            };
+
+            if (typeof Razorpay === 'undefined') {
+                fail('The payment window could not load. Please refresh, or email gifted-lab@genwise.in.');
+                return;
+            }
+
+            let order;
+            try {
+                const resp = await fetch('https://genwise.in/api/gifted-lab/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_name: form.student_name.value,
+                        parent_name: form.parent_name.value,
+                        email: form.email.value,
+                        whatsapp: form.whatsapp.value,
+                        school: form.school.value,
+                        city: form.city.value,
+                        country: form.country.value,
+                        grade: form.grade.value,
+                        subjects: form.subjects.value,
+                        credit_ack: form.credit_ack.checked,
+                        website: form.website.value,
+                        // ?paytest=<token> prices the order at ₹5 so we can prove
+                        // the confirmation email without paying a real fee. Only
+                        // the Worker's secret makes it count; absent, it is ignored.
+                        test_token: new URLSearchParams(location.search).get('paytest') || ''
+                    })
+                });
+                order = await resp.json();
+                if (!resp.ok || !order.ok) throw new Error(order.error || 'Could not start the payment');
+            } catch (error) {
+                fail(error.message + '. If this keeps happening, email gifted-lab@genwise.in.');
+                return;
+            }
+
+            const rzp = new Razorpay({
+                key: order.key_id,
+                order_id: order.order_id,
+                amount: order.amount,
+                currency: order.currency,
+                name: 'GenWise Gifted Lab',
+                description: '5-week trial module',
+                prefill: order.prefill,
+                theme: { color: '#ff8d39' },
+                modal: {
+                    ondismiss: function () {
+                        btn.disabled = false;
+                        btn.textContent = 'Pay now';
+                    }
+                },
+                handler: function (response) {
+                    form.innerHTML =
+                        '<div class="pay-success">' +
+                        '<h3>You\u2019re in.</h3>' +
+                        '<p>Thank you for registering for a trial of GenWise Gifted Lab. ' +
+                        'We will contact you shortly via email and WhatsApp with enrolment details.</p>' +
+                        '<p class="ref">Payment reference: ' + response.razorpay_payment_id + '</p>' +
+                        '</div>';
+                }
+            });
+            rzp.open();
+        }
+
+        document.addEventListener('DOMContentLoaded', initTrialPanel);
+    
+        // Fee finder and grade view. The family's grade band and country are
+        // kept in localStorage so every Gifted Lab page opens on their view.
+        const GL_TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        function glGet(key, fallback) {
+            try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+        }
+        function glPut(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+        function glSetBand(band, save) {
+            if (band !== 'junior' && band !== 'senior') return;
+            document.body.dataset.glBand = band;
+            document.querySelectorAll('[data-band-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bandBtn === band));
+            if (save) glPut('gl_band', band);
+            const grade = document.getElementById('pay-grade');
+            if (grade) {
+                const junior = grade.value === '5' || grade.value === '6';
+                if (junior !== (band === 'junior')) grade.value = band === 'junior' ? '5' : '7';
+                if (typeof renderTrialAmount === 'function') renderTrialAmount();
+            }
+        }
+        function glSetCountry(country, save) {
+            if (!['IN', 'AE', 'XX'].includes(country)) return;
+            document.body.dataset.glCountry = country;
+            document.querySelectorAll('[data-country-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.countryBtn === country));
+            if (save) glPut('gl_country', country);
+            const pay = document.getElementById('pay-country');
+            if (pay && pay.value !== country) {
+                pay.value = country;
+                if (typeof renderTrialAmount === 'function') renderTrialAmount();
+            }
+        }
+        (function initGlView() {
+            const q = new URLSearchParams(location.search).get('grade');
+            const fromQuery = q === '5' || q === '6' ? 'junior' : q === '7' || q === '8' ? 'senior' : q;
+            glSetBand(['junior', 'senior'].includes(fromQuery) ? fromQuery : glGet('gl_band', 'junior'), !!fromQuery);
+            const guess = GL_TZ === 'Asia/Kolkata' || GL_TZ === 'Asia/Calcutta' ? 'IN' : GL_TZ === 'Asia/Dubai' ? 'AE' : 'XX';
+            glSetCountry(glGet('gl_country', guess), false);
+            document.querySelectorAll('[data-band-btn]').forEach(b => b.addEventListener('click', () => glSetBand(b.dataset.bandBtn, true)));
+            document.querySelectorAll('[data-country-btn]').forEach(b => b.addEventListener('click', () => glSetCountry(b.dataset.countryBtn, true)));
+        })();
     </script>
+<!-- GSP'27 parent hour pop-up for ATS parents, 18 and 20 Dec 2026. Opens once a day per browser, stops by itself when the Sunday hour ends (20 Dec, 12:30 pm IST). Safe to delete after that. -->
+<style>
+  .ph-pop{margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:#04202f;width:calc(100% - 1.5rem);max-width:440px;
+    max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem);overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .ph-pop::backdrop{background:rgba(4,32,47,.72)}
+  .ph-in{position:relative}
+  .ph-pic{display:block;width:100%;height:clamp(110px,22vh,190px);object-fit:cover;object-position:50% 30%;background:#f3f1ec}
+  .ph-x{position:absolute;right:.75rem;top:.75rem;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#04202f;font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .ph-txt{padding:1.25rem}
+  .ph-txt h2{margin:0;font-size:1.6rem;line-height:1.15;color:#063852}
+  .ph-txt p{margin:.5rem 0 0;font-size:1.06rem;line-height:1.4;color:#3d5260}
+  .ph-txt p b{color:#04202f}
+  .ph-days{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.65rem}
+  .ph-days li[hidden]{display:none}
+  .ph-days a{display:flex;align-items:center;gap:.85rem;border:2px solid #d5dde2;border-radius:12px;padding:.5rem;text-decoration:none;color:#04202f}
+  .ph-days a:hover{border-color:#ff8d39}
+  .ph-date{flex:none;width:56px;height:56px;border-radius:8px;background:#063852;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:.9rem}
+  .ph-date b{font-size:1.4rem;margin-bottom:.2rem}
+  .ph-when{flex:1;min-width:0;font-size:1rem;line-height:1.25;color:#3d5260}
+  .ph-when b{display:block;font-size:1.12rem;color:#04202f}
+  .ph-go{background:#ff8d39;color:#04202f;font-weight:700;font-size:1rem;padding:.75rem 1rem;border-radius:8px}
+  .ph-no{display:block;width:100%;min-height:44px;margin-top:.5rem;background:none;border:0;font:inherit;font-size:1rem;color:#3d5260;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .ph-pop a:focus-visible,.ph-pop button:focus-visible{outline:3px solid #063852;outline-offset:2px}
+  @media (min-width:740px){
+    .ph-pop{max-width:840px}
+    .ph-in{display:grid;grid-template-columns:5fr 6fr}
+    .ph-side{position:relative}
+    .ph-pic{position:absolute;inset:0;height:100%;object-position:46% 50%}
+    .ph-x{box-shadow:none}
+    .ph-txt{padding:2.25rem}
+    .ph-txt h2{font-size:2.1rem;padding-right:2rem}
+    .ph-days{margin-top:1.4rem}
+  }
+</style>
+<dialog class="ph-pop" id="ph-pop" aria-labelledby="ph-h">
+  <div class="ph-in">
+    <div class="ph-side"><img class="ph-pic" id="ph-pic" alt="Students in GenWise lanyards laughing together on the steps at camp"></div>
+    <button type="button" class="ph-x" data-ph-close aria-label="Close">&times;</button>
+    <div class="ph-txt">
+      <h2 id="ph-h">Did your child qualify through the ATS?</h2>
+      <p><b>Congratulations!</b> To know about the GenWise Summer Program or the Gifted Lab, join the parent hour on Zoom. It covers both.</p>
+      <ul class="ph-days">
+        <li data-ends="2026-12-18T19:30:00+05:30"><a href="https://summer.genwise.in/go/genwisein-popup~gifted-lab/ph1218" rel="nofollow">
+          <span class="ph-date"><b>18</b>Dec</span><span class="ph-when"><b>Friday</b>6:00 pm IST</span><span class="ph-go">Register</span></a></li>
+        <li data-ends="2026-12-20T12:30:00+05:30"><a href="https://summer.genwise.in/go/genwisein-popup~gifted-lab/ph1220" rel="nofollow">
+          <span class="ph-date"><b>20</b>Dec</span><span class="ph-when"><b>Sunday</b>11:00 am IST</span><span class="ph-go">Register</span></a></li>
+      </ul>
+      <p><b>Can&rsquo;t make it live?</b> Register anyway. We&rsquo;ll send you the recording and get in touch.</p>
+      <button type="button" class="ph-no" data-ph-close>No thanks, show me the website</button>
+    </div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var pop = document.getElementById('ph-pop'), key = 'gw_ph_pop', now = Date.now(), left = 0, opened = false;
+  if (!pop.showModal) return;
+  pop.querySelectorAll('li[data-ends]').forEach(function (li) {
+    if (now >= Date.parse(li.getAttribute('data-ends'))) li.hidden = true; else left++;
+  });
+  if (!left) return;
+  // also in a cookie shared with summer.genwise.in, whose pop-up reads it: nobody is asked twice across the two sites
+  function save(v) { document.cookie = key + '=' + v + '; domain=genwise.in; path=/; max-age=604800; SameSite=Lax; Secure'; try { localStorage.setItem(key, v); } catch (e) {} }
+  try {
+    var c = document.cookie.match(/(?:^|; )gw_ph_pop=([^;]+)/);
+    if ([c && c[1], localStorage.getItem(key)].some(function (v) { return v === 'registered' || (v && now - Number(v) < 864e5); })) return;
+  } catch (e) {}
+  function show() { if (opened) return; opened = true; pop.showModal(); save(String(Date.now())); }
+  pop.addEventListener('click', function (e) {
+    if (e.target === pop || e.target.closest('[data-ph-close]')) pop.close();
+    else if (e.target.closest('.ph-days a')) save('registered');
+  });
+  // open once the photo is ready, or after 2.5 s without it
+  var pic = document.getElementById('ph-pic');
+  pic.onload = function () { setTimeout(show, 600); };
+  pic.src = '/images/gw-landing/dsc01580.webp';
+  setTimeout(show, 2500);
+})();
+</script>
 </body>
 </html>
