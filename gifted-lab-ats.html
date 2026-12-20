@@ -1866,7 +1866,7 @@
 <script>
 (function () {
   var pop = document.getElementById('ph-pop'), key = 'gw_ph_pop', now = Date.now(), left = 0, opened = false;
-  if (!pop.showModal) return;
+  if (!pop.showModal || now >= Date.parse('2026-12-20T12:00:00+05:30')) return;
   pop.querySelectorAll('li[data-ends]').forEach(function (li) {
     if (now >= Date.parse(li.getAttribute('data-ends'))) li.hidden = true; else left++;
   });
@@ -1887,6 +1887,42 @@
   pic.onload = function () { setTimeout(show, 600); };
   pic.src = '/images/gw-landing/dsc01580.webp';
   setTimeout(show, 2500);
+})();
+</script>
+<script>
+/* "Missed the parent hour?" card: replaces the pop-up from 12:00 IST, 20 Dec 2026. ?card=next shows it early. */
+(function () {
+  var from = Date.parse('2026-12-20T12:00:00+05:30'), preview = /[?&]card=next(&|$)/.test(location.search);
+  function due() {
+    if (/(?:^|; )gw_ph_pop=registered/.test(document.cookie)) return false;
+    try { var v = localStorage.getItem('gw_next_hour'); return v !== 'sent' && (!v || Date.now() - Number(v) > 6048e5); } catch (e) { return true; }
+  }
+  if (!preview && (Date.now() < from || !due())) return;
+  function save(v) { try { localStorage.setItem('gw_next_hour', v); } catch (e) {} }
+  var box = document.createElement('aside');
+  box.setAttribute('aria-label', 'Missed the parent hour?');
+  box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:60;box-sizing:border-box;width:min(350px,calc(100% - 24px));background:#fff;color:#04202f;border:1px solid #cfd8dc;border-radius:16px;padding:16px;box-shadow:0 16px 48px rgba(4,32,47,.35);font:16px/1.4 system-ui,sans-serif;text-align:left';
+  box.innerHTML = '<button type="button" aria-label="Close" style="position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:inherit">&times;</button>' +
+    '<div style="font-size:20px;font-weight:700;padding-right:36px">Missed the parent hour?</div>' +
+    '<form><p style="margin:6px 0 12px">Leave your number and we\u2019ll let you know when the next one is.</p>' +
+    '<div style="display:flex;gap:8px"><input type="tel" inputmode="tel" autocomplete="tel" required aria-label="Your WhatsApp number" placeholder="WhatsApp number" style="flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #cfd8dc;border-radius:8px">' +
+    '<button type="submit" style="font-size:16px;font-weight:700;padding:10px 16px;border:0;border-radius:8px;background:#063852;color:#fff;cursor:pointer">Submit</button></div>' +
+    '<p style="margin:8px 0 0;font-size:13px;opacity:.75">For parents and guardians. GenWise may message or call this number. <a href="https://summer.genwise.in/privacy" style="color:inherit">Privacy</a></p></form>';
+  box.firstChild.onclick = function () { save(String(Date.now())); box.remove(); };
+  var form = box.querySelector('form'), input = box.querySelector('input'), btn = form.querySelector('button');
+  form.onsubmit = function (e) {
+    e.preventDefault();
+    if (input.value.replace(/\D/g, '').length < 10) { input.setCustomValidity('Please enter your full number'); input.reportValidity(); return; }
+    btn.disabled = true;
+    /* plain-text body so no cross-site preflight is needed; the summer site reads it as JSON */
+    fetch('https://summer.genwise.in/api/lead', { method: 'POST', mode: 'no-cors', body: JSON.stringify({
+      parentName: 'Parent (next parent hour)', whatsapp: input.value.trim(), crmSource: 'parent-hour-next',
+      entryPoint: 'missed the parent hour card on genwise.in', website: '', parentDeclared: true, noticeVersion: 'ph-next-2026-12-20' }) })
+      .then(function () { save('sent'); form.innerHTML = '<p style="margin:8px 0 0;font-weight:600">Thanks. We\u2019ll let you know when the next one is.</p>'; })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Try again'; });
+  };
+  input.oninput = function () { input.setCustomValidity(''); };
+  setTimeout(function () { document.body.appendChild(box); }, 1500);
 })();
 </script>
 </body>
