@@ -753,6 +753,8 @@
           <span class="ph-date"><b>18</b>Dec</span><span class="ph-when"><b>Friday</b>6:00 pm IST</span><span class="ph-go">Register</span></a></li>
         <li data-ends="2026-12-20T12:30:00+05:30"><a href="https://summer.genwise.in/go/genwisein-popup~gl-mentors/ph1220" rel="nofollow">
           <span class="ph-date"><b>20</b>Dec</span><span class="ph-when"><b>Sunday</b>11:00 am IST</span><span class="ph-go">Register</span></a></li>
+        <li data-ends="2026-12-27T12:30:00+05:30"><a href="https://summer.genwise.in/go/genwisein-popup~gl-mentors/ph1227" rel="nofollow">
+          <span class="ph-date"><b>27</b>Dec</span><span class="ph-when"><b>Sunday</b>11:00 am IST</span><span class="ph-go">Register</span></a></li>
       </ul>
       <p><b>Can&rsquo;t make it live?</b> Register anyway. We&rsquo;ll send you the recording and get in touch.</p>
       <button type="button" class="ph-no" data-ph-close>No thanks, show me the website</button>
@@ -762,7 +764,7 @@
 <script>
 (function () {
   var pop = document.getElementById('ph-pop'), key = 'gw_ph_pop', now = Date.now(), left = 0, opened = false;
-  if (!pop.showModal || now >= Date.parse('2026-12-20T12:00:00+05:30')) return;
+  if (!pop.showModal || now >= Date.parse('2026-12-27T12:30:00+05:30')) return;
   pop.querySelectorAll('li[data-ends]').forEach(function (li) {
     if (now >= Date.parse(li.getAttribute('data-ends'))) li.hidden = true; else left++;
   });
@@ -788,7 +790,7 @@
 <script>
 /* "Missed the parent hour?" card: replaces the pop-up from 12:00 IST, 20 Dec 2026. ?card=next shows it early. */
 (function () {
-  var from = Date.parse('2026-12-20T12:00:00+05:30'), preview = /[?&]card=next(&|$)/.test(location.search);
+  var from = Date.parse('2026-12-27T12:30:00+05:30'), preview = /[?&]card=next(&|$)/.test(location.search);
   function due() {
     if (/(?:^|; )gw_ph_pop=registered/.test(document.cookie)) return false;
     try { var v = localStorage.getItem('gw_next_hour'); return v !== 'sent' && (!v || Date.now() - Number(v) > 6048e5); } catch (e) { return true; }
